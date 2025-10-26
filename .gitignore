@@ -1,0 +1,16 @@
+# Ubuntu cloud images
+images/*.img
+
+# VM disk images
+vms/*/disk.img
+
+# macOS
+.DS_Store
+
+# SSH keys (if any are stored locally)
+*.pem
+*.key
+
+# Temporary files
+*.tmp
+*.log
