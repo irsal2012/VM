@@ -1,0 +1,29 @@
+#cloud-config
+users:
+  - name: ubuntu
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    shell: /bin/bash
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINXKSphSXX+b/qSnPWHYJNPpuN7MPdoXo83jSVGpKiKD k3s-vm-key
+
+package_update: true
+package_upgrade: true
+
+packages:
+  - curl
+  - wget
+  - vim
+  - net-tools
+
+write_files:
+  - path: /home/ubuntu/join-cluster.sh
+    permissions: '0755'
+    content: |
+      #!/bin/bash
+      # This script will be run manually after getting the token from control plane
+      # Usage: ./join-cluster.sh <CONTROL_PLANE_IP> <TOKEN>
+      CONTROL_PLANE_IP=$1
+      TOKEN=$2
+      curl -sfL https://get.k3s.io | K3S_URL=https://${CONTROL_PLANE_IP}:6443 K3S_TOKEN=${TOKEN} sh -
+
+final_message: "Worker node is ready after $UPTIME seconds. Run join-cluster.sh to join the cluster."
